@@ -1,8 +1,10 @@
 /**
  * concord配置覆写脚本（全量版）
- * 作者：AIsouler
+ * 原作者：AIsouler
  * 源仓库：https://github.com/AIsouler/MyClash
- * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/concordScript.js
+ * 二次维护：buruberry
+ * 仓库：https://github.com/buruberry/MihoCord
+ * 脚本链接：https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScript.js
  */
 
 // --- 静态配置区域 ---
@@ -48,7 +50,7 @@ const ruleOptionsEnable = {
   美国: true, // 美国节点策略组
   新加坡: true, // 新加坡节点策略组
   台湾: true, // 台湾节点策略组
-  韩国: false, // 韩国节点策略组
+  韩国: true, // 韩国节点策略组
   低倍率节点: true, // 低倍率节点策略组
   高倍率节点: true, // 高倍率节点策略组
   家宽节点: true, // 家宽节点策略组
