@@ -58,6 +58,21 @@ https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScript.j
 https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScriptLite.js
 ```
 
+> [!TIP]
+> 国内用户如果无法直连 `raw.githubusercontent.com`，推荐使用 **gh-proxy 加速链接**，通过客户端「URL 导入」即可：
+>
+> - **全量版（gh-proxy 加速）**
+>
+> ```text
+> https://gh-proxy.org/https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScript.js
+> ```
+>
+> - **精简版（gh-proxy 加速）**
+>
+> ```text
+> https://gh-proxy.org/https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScriptLite.js
+> ```
+
 #### mihomo / Clash 系客户端脚本（兼容维护）
 
 适用于 Clash Meta、Clash Verge Rev、Mihomo Party 等支持脚本覆写的 mihomo 内核客户端。
