@@ -30,17 +30,17 @@
 
 `concord` 版已移除所有自动选择（`url-test`）策略组，各节点手动选择组默认选中并嵌套 `地区-智能选择` 组（如 `香港-智能选择`，类型为 `smart`）：
 
-- 脚本：由 `ruleOptionsEnable.生成节点智能选择组` 开关控制（默认开启）；关闭后不生成任何 `-智能选择` 组，地区组直接以节点列表开头。
-- 配置文件：使用 `group_common_smart` 锚点定义，各地区 / 低倍率 / 高倍率 / 家宽 / 其他节点组通过 `proxies` 指向对应的 `-智能选择` 组。
+- 脚本：由 `ruleOptionsEnable.生成节点智能选择组` 开关控制（默认开启）；关闭后不生成任何 `-智能选择` 组，地区组直接以节点列表开头。Smart 组不写 `hidden`，在 FlClash 代理页的策略组列表中直接可见；`隐藏节点手动选择组` 只隐藏各节点手动选择组及“直连”组，不会连带隐藏 Smart 组。
+- 配置文件：使用 `group_common_smart` 锚点定义，各地区 / 低倍率 / 高倍率 / 家宽 / 其他节点组通过 `proxies` 指向对应的 `-智能选择` 组；锚点同样不写 `hidden`。
 - 参数：只写入了 Concord 支持的 `url`、`interval`、`timeout`、`max-failed-times`、`empty-fallback`、`tolerance`、`lazy`、`exclude-type` 等；mihomo 的模型参数（`uselightgbm`、`collectdata`、`sample-rate`、`prefer-asn` 等）Concord 不读取，只会记 `info`，写入没有意义。
 - 行为：结合探测延迟与真实流量的失败情况评分，比 `url-test` 更能避免“测速好但实际超时”；TCP 会为同一站点在一小时内沿用已选成员，失败或连续慢速时才会换节点。
 
 ### 全局 `智能选择` 组
 
-`concord` 版脚本在基础策略组中提供隐藏的 `智能选择` 组（`type: smart`，通过 `proxies` 显式包含全部节点；静态配置文件则使用 `include-all: true` 锚点），由 `ruleOptionsEnable.智能选择` 开关控制（默认开启），取代 mihomo 版的 `自动选择` 基础组：
+`concord` 版脚本在基础策略组中提供可见的 `智能选择` 组（`type: smart`，通过 `proxies` 显式包含全部节点；静态配置文件则使用 `include-all: true` 锚点），由 `ruleOptionsEnable.智能选择` 开关控制（默认开启），取代 mihomo 版的 `自动选择` 基础组：
 
-- 正常模式：与 `手动选择` 等基础组一起生成，并出现在 `默认代理` 与各分流组的成员列表中。
-- 极简分流模式：生成隐藏的 `智能选择` 组，嵌套进 `默认代理` 与 `GLOBAL`；关闭开关时不再生成。
+- 正常模式：与 `手动选择` 等基础组一起生成，在 FlClash 代理策略组列表中可见，并出现在 `默认代理` 与各分流组的成员列表中。
+- 极简分流模式：生成可见的 `智能选择` 组，嵌套进 `默认代理` 与 `GLOBAL`；关闭开关时不再生成。
 - 静态配置：`concordConfig.yaml` 与 `concordConfigLite.yaml` 用 `group_common_smart` 锚点定义该组，并列入 `proxies_default`、`proxies_direct` 的成员列表。
 - mihomo 版没有这个组。
 

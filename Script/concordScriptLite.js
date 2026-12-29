@@ -1,8 +1,10 @@
 /**
  * concord配置覆写脚本（精简版）
- * 作者：AIsouler
+ * 原作者：AIsouler
  * 源仓库：https://github.com/AIsouler/MyClash
- * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/concordScriptLite.js
+ * 二次维护：buruberry
+ * 仓库：https://github.com/buruberry/MihoCord
+ * 脚本链接：https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScriptLite.js
  */
 
 // --- 静态配置区域 ---
@@ -313,7 +315,6 @@ const smartBaseOption = {
   tolerance: 30,
   'exclude-type': 'direct',
   icon: `${iconBaseUrl}Smart.svg`,
-  hidden: true,
 };
 
 // 定义基础策略组配置
@@ -783,7 +784,6 @@ function buildMinimalFunctionalGroups(allProxyNames, customNodeGroupNames, chain
     ...smartBaseOption,
     name: '智能选择',
     proxies: allProxyNames,
-    hidden: true,
   };
 
   const directGroup = {

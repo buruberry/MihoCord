@@ -339,7 +339,6 @@ group_common_smart:
     include-all: true,
     exclude-type: 'direct',
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Smart.svg',
-    hidden: true,
   }
 
 # 通用策略组成员列表
