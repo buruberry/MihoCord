@@ -60,6 +60,7 @@ const SCRIPTS = [
         '俄罗斯',
         '印度',
         '马来西亚',
+        '德国',
       ],
       smart: true,
       filterTailscale: true,

@@ -1,9 +1,10 @@
 #  ---------说明---------
 #  mihomo配置（全量版）
-#  作者：AIsouler
+#  原作者：AIsouler
 #  原仓库：https://github.com/AIsouler/MyClash
-#  配置链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Config/mihomoConfig.yaml
-#  友情推荐，非常好用、省电且内存占用低的代理软件：https://github.com/appshubcc/Bettbox
+#  二次维护：buruberry
+#  仓库：https://github.com/buruberry/MihoCord
+#  配置链接：https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/mihomoConfig.yaml
 #  ---------------------
 
 # --- 锚点定义 (通用属性) ---

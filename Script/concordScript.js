@@ -1,8 +1,10 @@
 /**
  * concord配置覆写脚本（全量版）
- * 作者：AIsouler
+ * 原作者：AIsouler
  * 源仓库：https://github.com/AIsouler/MyClash
- * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/concordScript.js
+ * 二次维护：buruberry
+ * 仓库：https://github.com/buruberry/MihoCord
+ * 脚本链接：https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScript.js
  */
 
 // --- 静态配置区域 ---
@@ -15,7 +17,7 @@
 const ruleOptionsEnable = {
   // 基础策略组
   手动选择: true, // 是否启用手动选择策略组
-  智能选择: true, // 是否启用智能选择策略组
+  智能选择: true, // 是否启用全局智能选择策略组（与“手动选择”并排显示）
 
   // 以下为分流策略配置
   FCM: true, // Google FCM 服务
@@ -57,13 +59,14 @@ const ruleOptionsEnable = {
   俄罗斯: false, // 俄罗斯节点策略组
   印度: false, // 印度节点策略组
   马来西亚: false, // 马来西亚节点策略组
+  德国: false, // 德国节点策略组
   低倍率节点: true, // 低倍率节点策略组
   高倍率节点: true, // 高倍率节点策略组
   家宽节点: true, // 家宽节点策略组
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
-  生成节点智能选择组: true, // 是否为各节点策略组生成“名称-智能选择”组
+  生成节点智能选择组: false, // 是否生成地区/倍率内部“名称-智能选择”组（默认关闭，列表只保留全局“智能选择”；开启后内部组仍隐藏）
   隐藏节点手动选择组: false, // 是否隐藏各节点策略组的手动选择组及“直连”组
   分流组添加所有节点: false, // 是否为各分流组添加全部节点（拒绝类分流组除外）
   过滤低倍率节点: false, // 是否过滤低倍率节点
@@ -155,7 +158,7 @@ const directProxyConfigs = [
 ];
 
 // 图标 URL 公共前缀
-const iconBaseUrl = 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/';
+const iconBaseUrl = 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/';
 
 // 规则集 URL 公共前缀
 const ruleSetBaseUrl = 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/';
@@ -258,6 +261,14 @@ const nodeGroupConfigs = [
     flag: '🇲🇾',
     regex: /🇲🇾|马来西亚|吉隆坡|(?<![A-Za-z])MYS(?![A-Za-z])|malaysia|kuala\s*lumpur/i,
     icon: `${iconBaseUrl}Malaysia.svg`,
+  },
+  {
+    name: '德国',
+    type: 'region',
+    flag: '🇩🇪',
+    regex:
+      /🇩🇪|德国|法兰克福|慕尼黑|柏林|汉堡|(?<![A-Za-z])(?:DE|DEU)(?![A-Za-z])|germany|frankfurt|munich|berlin|hamburg/i,
+    icon: `${iconBaseUrl}Germany.svg`,
   },
 
   {
@@ -388,7 +399,7 @@ const selectBaseOption = {
   type: 'select',
 };
 
-// 智能选择（Smart）策略组通用配置
+// 智能选择（Smart）策略组通用配置（全局组不隐藏，确保 FlClash 代理列表可见）
 const smartBaseOption = {
   ...groupBaseOption,
   type: 'smart',
@@ -397,7 +408,6 @@ const smartBaseOption = {
   tolerance: 30,
   'exclude-type': 'direct',
   icon: `${iconBaseUrl}Smart.svg`,
-  hidden: true,
 };
 
 // 定义基础策略组配置
@@ -1042,6 +1052,7 @@ function createNodeGroup(name, icon, proxyNames) {
         ...smartBaseOption,
         name: smartName,
         proxies: proxyNames,
+        hidden: true, // 地区/倍率内部 Smart 组仅作为手动组的可选成员，不进入客户端策略组列表
       },
     ];
   }
@@ -1181,7 +1192,6 @@ function buildMinimalFunctionalGroups(allProxyNames, customNodeGroupNames, chain
     ...smartBaseOption,
     name: '智能选择',
     proxies: allProxyNames,
-    hidden: true,
   };
 
   const directGroup = {

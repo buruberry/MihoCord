@@ -25,9 +25,9 @@
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 参考位图（已移除）               | 仓库不再保存参考位图（`Icons/png` 已删除，需要时从 git 历史找回）；制作图标时源图放仓库外临时目录，不要入库                                                                                                                                                 |
 | 统一化矢量（对外提供的就是这套） | `Icons/svg/<Name>.svg`                                                                                                                                                                                                       |
-| 命名                             | PascalCase、无下划线/连字符；图标以 `Icons/svg/<Name>.svg` 为唯一来源（当前 51 个，不再配 `Icons/png`）                                                                                                                       |
-| 引用格式                         | `https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/<Name>.svg`；**JS 脚本里前缀已提为 `iconBaseUrl`**，写成 `` `${iconBaseUrl}<Name>.svg` ``；YAML 不支持变量，仍写全量                                         |
-| 引用位置                         | `Script/mihomoScript.js`（49）、`Script/concordScript.js`（49）、`Script/mihomoScriptLite.js`（22）、`Script/concordScriptLite.js`（22）、`Config/mihomoConfig.yaml`（30）、`Config/concordConfig.yaml`（30）                |
+| 命名                             | PascalCase、无下划线/连字符；图标以 `Icons/svg/<Name>.svg` 为唯一来源（当前 52 个，不再配 `Icons/png`）                                                                                                                       |
+| 引用格式                         | Concord 文件用 `https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/<Name>.svg`；mihomo 文件兼容上游暂用 `https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/<Name>.svg`；**JS 脚本里前缀已提为 `iconBaseUrl`**，写成 `` `${iconBaseUrl}<Name>.svg` ``；YAML 不支持变量，仍写全量 |
+| 引用位置                         | `Script/mihomoScript.js`（53）、`Script/concordScript.js`（54）、`Script/mihomoScriptLite.js`（26）、`Script/concordScriptLite.js`（26）、`Config/mihomoConfig.yaml`（30）、`Config/concordConfig.yaml`（31）                |
 | 规则集引用                       | 脚本里已提为 `const ruleSetBaseUrl`（`…/gh/appshubcc/bett-rules@meta/geo/`），写成 `` `${ruleSetBaseUrl}geosite/<name>.mrs` ``；`path-in-bundle` 是包内本地路径，与之无关；当前所有规则集都走这个前缀，无第三方全量 URL 例外 |
 | 回归测试                         | `pnpm test`（= `node Test/run-tests.js`，改过脚本必跑；含 Node 单元/集成测试与 QuickJS 实跑 `main()`）                                                                                                                     |
 
@@ -816,14 +816,15 @@ Singapore 实测：`C1 (249.4028, 330.6168) R1 132.9217`（rms 0.72）、`C2 (34
 | paypal (thesvg)     | `PayPal`                  |
 | World_Map           | `WorldMap`                |
 
-- 引用格式（**CDN 前缀固定不变**）：
+- 引用格式（**Concord 优先维护下游，mihomo 暂保留上游**）：
 
 ```txt
-https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/<Name>.svg
+Concord: https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/<Name>.svg
+mihomo:  https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/<Name>.svg
 ```
 
 - ⚠️ **不要再为 CDN 域名加直连规则**：规则集与图标的下载域名统一走 `fastly.jsdelivr.net`，不要补 `DOMAIN` / `DOMAIN-SUFFIX` 直连规则。
-- 改完必须审计：4 个文件里所有 `fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/...` 的目标文件都存在，且没有残留的第三方图标 CDN（Koolson / MiToverG422 / lige47）。
+- 改完必须审计：Concord 3 个文件（两份 Concord 脚本 + `Config/concordConfig.yaml`）的图标 URL 均指向 `buruberry/MihoCord`，mihomo 文件继续指向 `AIsouler/MyClash`，且所有目标文件在 `Icons/svg/` 存在；不得残留第三方图标 CDN（Koolson / MiToverG422 / lige47）。
 - jsDelivr 走 `@main` 分支，**commit + push 之后**链接才生效。
 - ⚠️ Windows 下仅大小写不同的改名（`fcm.svg` → `Fcm.svg`）git 可能不记录 → 必要时 `git rm --cached <旧名>` 再 `git add <新名>`，保证 index 里的文件名与 URL 逐字符一致。
 

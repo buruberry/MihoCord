@@ -1,8 +1,10 @@
 #  ---------说明---------
 #  concord配置（全量版）
-#  作者：AIsouler
+#  原作者：AIsouler
 #  原仓库：https://github.com/AIsouler/MyClash
-#  配置链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Config/concordConfig.yaml
+#  二次维护：buruberry
+#  仓库：https://github.com/buruberry/MihoCord
+#  配置链接：https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/concordConfig.yaml
 #  ---------------------
 
 # --- 锚点定义 (通用属性) ---
@@ -298,6 +300,7 @@ group_common_select:
     url: 'https://captive.apple.com',
   }
 
+# 全局“智能选择”（Smart）：不隐藏，在 FlClash 中与“手动选择”相邻显示
 group_common_smart:
   &group_common_smart {
     type: smart,
@@ -310,8 +313,7 @@ group_common_smart:
     tolerance: 30,
     include-all: true,
     exclude-type: 'direct',
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Smart.svg',
-    hidden: true,
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Smart.svg',
   }
 
 # 通用策略组成员列表
@@ -327,6 +329,7 @@ proxies_default:
         '美国',
         '新加坡',
         '台湾',
+        '德国',
         '低倍率节点',
         '高倍率节点',
         '家宽节点',
@@ -347,6 +350,7 @@ proxies_direct:
         '美国',
         '新加坡',
         '台湾',
+        '德国',
         '低倍率节点',
         '高倍率节点',
         '家宽节点',
@@ -365,6 +369,10 @@ US_filter:
   }
 SG_filter: &SG_filter { filter: '(?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore)' }
 TW_filter: &TW_filter { filter: '(?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)' }
+DE_filter:
+  &DE_filter {
+    filter: '(?i)(🇩🇪|德国|法兰克福|慕尼黑|柏林|汉堡|(?<![A-Za-z])(?:DE|DEU)(?![A-Za-z])|germany|frankfurt|munich|berlin|hamburg)',
+  }
 low_filter:
   &low_filter {
     filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0(?:\s|$))|^(?!.*(?:客户端|软件)).*下载|低倍|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
@@ -376,7 +384,7 @@ high_filter:
 home_filter: &home_filter { filter: '(?i)(家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential)' }
 exclude_filter:
   &exclude_filter {
-    exclude-filter: '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)',
+    exclude-filter: '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan|🇩🇪|德国|法兰克福|慕尼黑|柏林|汉堡|(?<![A-Za-z])(?:DE|DEU)(?![A-Za-z])|germany|frankfurt|munich|berlin|hamburg)',
   }
 
 # 定义策略组（基础 / 分流 / 节点）
@@ -390,6 +398,7 @@ proxy-groups:
         '美国',
         '新加坡',
         '台湾',
+        '德国',
         '低倍率节点',
         '高倍率节点',
         '家宽节点',
@@ -397,13 +406,13 @@ proxy-groups:
         '智能选择',
         '其他节点',
       ]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Proxy.svg'
 
   - name: '手动选择'
     <<: *group_common_select
     include-all: true
     exclude-type: 'direct'
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Static.svg'
 
   - name: '智能选择'
     <<: *group_common_smart
@@ -411,152 +420,131 @@ proxy-groups:
   - name: 'FCM'
     <<: [*group_common_select, *proxies_direct]
     default-selected: '直连'
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Fcm.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Fcm.svg'
 
   - name: 'YouTube'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/YouTube.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/YouTube.svg'
 
   - name: 'Google'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Google.svg'
 
   - name: 'AI'
     <<: [*group_common_select, *proxies_default]
     default-selected: '美国'
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/OpenAI.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/OpenAI.svg'
 
   - name: 'GitHub'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/GitHub.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/GitHub.svg'
 
   - name: 'Microsoft'
     <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Microsoft.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Microsoft.svg'
 
   - name: 'Apple'
     <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Apple.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Apple.svg'
 
   - name: 'Telegram'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Telegram.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Telegram.svg'
 
   - name: 'Steam'
     <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Steam.svg'
 
   - name: 'TikTok'
     default-selected: '日本'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/TikTok.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/TikTok.svg'
 
   - name: 'Twitter'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Twitter.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Twitter.svg'
 
   - name: 'Meta'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Meta.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Meta.svg'
 
   - name: 'Netflix'
     <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Netflix.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Netflix.svg'
 
   - name: 'Emby'
     <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Emby.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Emby.svg'
 
   - name: 'Spotify'
     <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Spotify.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Spotify.svg'
 
   - name: 'AdBlock'
     <<: [*group_common_select, *proxies_reject]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/AdBlock.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/AdBlock.svg'
 
   - name: '漏网之鱼'
     <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Stack.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Stack.svg'
 
   - name: '直连'
     <<: *group_common_select
     proxies: ['🇨🇳 直连 | 双栈', '🇨🇳 直连 | IPv4优先', '🇨🇳 直连 | IPv6优先', '🇨🇳 直连 | 仅IPv4', '🇨🇳 直连 | 仅IPv6']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/China.svg'
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/China.svg'
 
   # 定义节点策略组（地区 / 倍率 / 家宽 / 其他）
+  # 仅保留全局“智能选择”；地区/倍率内部 Smart 组已移除，避免客户端出现多余策略组
   - name: '香港'
     <<: [*group_common_select, *HK_filter]
     include-all: true
-    proxies: ['香港-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg'
-  - name: '香港-智能选择'
-    <<: [*group_common_smart, *HK_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/HongKong.svg'
 
   - name: '日本'
     <<: [*group_common_select, *JP_filter]
     include-all: true
-    proxies: ['日本-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg'
-  - name: '日本-智能选择'
-    <<: [*group_common_smart, *JP_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Japan.svg'
 
   - name: '美国'
     <<: [*group_common_select, *US_filter]
     include-all: true
-    proxies: ['美国-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg'
-  - name: '美国-智能选择'
-    <<: [*group_common_smart, *US_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/America.svg'
 
   - name: '新加坡'
     <<: [*group_common_select, *SG_filter]
     include-all: true
-    proxies: ['新加坡-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Singapore.svg'
-  - name: '新加坡-智能选择'
-    <<: [*group_common_smart, *SG_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Singapore.svg'
 
   - name: '台湾'
     <<: [*group_common_select, *TW_filter]
     include-all: true
-    proxies: ['台湾-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg'
-  - name: '台湾-智能选择'
-    <<: [*group_common_smart, *TW_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Taiwan.svg'
+
+  - name: '德国'
+    <<: [*group_common_select, *DE_filter]
+    include-all: true
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Germany.svg'
 
   - name: '低倍率节点'
     <<: [*group_common_select, *low_filter]
     include-all: true
-    proxies: ['低倍率节点-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Available.svg'
-  - name: '低倍率节点-智能选择'
-    <<: [*group_common_smart, *low_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Available.svg'
 
   - name: '高倍率节点'
     <<: [*group_common_select, *high_filter]
     include-all: true
-    proxies: ['高倍率节点-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Airport.svg'
-  - name: '高倍率节点-智能选择'
-    <<: [*group_common_smart, *high_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Airport.svg'
 
   - name: '家宽节点'
     <<: [*group_common_select, *home_filter]
     include-all: true
-    proxies: ['家宽节点-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg'
-  - name: '家宽节点-智能选择'
-    <<: [*group_common_smart, *home_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Home.svg'
 
   - name: '其他节点'
     <<: [*group_common_select, *exclude_filter]
     include-all: true
     exclude-type: 'direct'
-    proxies: ['其他节点-智能选择']
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg'
-  - name: '其他节点-智能选择'
-    <<: [*group_common_smart, *exclude_filter]
+    icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/WorldMap.svg'
 
 # --- 路由规则 (Rules) ---
 

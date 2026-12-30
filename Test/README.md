@@ -76,9 +76,9 @@ pnpm install
   - `dns_test.yaml` 七组场景（`dnsHostsTestSubscriptions`）：case1 无本地回环仅私有 DNS；case2 本地回环 + hosts 映射（含映射到 IP）；case3 本地回环 + hosts 映射 + 私有 DNS；case4 policy 本地回环 + 私有策略；case5 psn 与 policy 双本地回环 + 私有 DNS；case6 节点域名策略部分本地回环 + 私有 DNS；case7 仅 hosts 映射
   - 分流组 DNS 策略：已启用分流组的域名规则集按 `rule-set:<规则集名>` 写入 `nameserver-policy`，值为 `foreignDns` 将代理后缀替换为对应分流组名（如 `'rule-set:google'` 对应 `['1.1.1.1#Google', 'https://dns.google/dns-query#Google']`），位置在 `rule-set:cn` 之前；遵循分流组开关，关闭该组或开启极简国内外分流模式时不写入，IP 规则集、包含直连节点的分流组与拒绝类分流组（AdBlock）不写入
 - 配置选项开关（过滤高倍率 / 隐藏手动组 / 低倍率节点 / 高倍率节点 / 家宽节点 / 分流组添加所有节点 / QUIC 屏蔽 / 关闭分流组；自动选择组开关仅 mihomo 版；地区开关缺省视为关闭；低倍率节点与高倍率节点开关相互独立）
-- 地区智能选择组（Concord 版）：默认嵌套进地区手动选择组并作为首位，校验 `smart` 参数与 Smart 图标；`生成节点智能选择组=false` 不生成，隐藏地区组时一并 `hidden`；Concord 版不再生成任何自动选择策略组
-- 智能选择基础组（Concord 版）：正常模式下生成隐藏的“智能选择”（`smart`）基础组，包含全部节点并进入默认代理与分流组；`智能选择=false` 时不生成，极简模式同样受该开关控制
-- 极简国内外分流模式的智能选择组（Concord 版）：额外生成隐藏的“智能选择”（`smart`）组，包含全部节点，并嵌套进“默认代理”与 GLOBAL；关闭智能选择时不再生成
+- 智能选择基础组（Concord 版）：默认只生成一个可见的全局“智能选择”（`smart`）组，与“手动选择”相邻并包含全部节点，进入默认代理与分流组；极简模式下同样可见并嵌套进“默认代理”与 GLOBAL；`智能选择=false` 时不生成；Concord 版不再生成任何自动选择策略组
+- 地区/倍率内部智能选择组（Concord 版）：`生成节点智能选择组` 默认关闭，不生成任何内部 Smart 组；手动开启后嵌套进对应手动组首位且固定 `hidden`，不进入客户端列表；配置文件的地区/倍率组不再包含 Smart 子组
+- Concord 图标来源：两份脚本与 `Config/concordConfig.yaml` 的图标 URL 均指向 `buruberry/MihoCord` 仓库，德国组使用 `Germany.svg`，所有引用的 SVG 必须在 `Icons/svg/` 存在
 - 家宽节点：生成“家宽节点”组（含 Home 图标），地区家宽节点同时归地区组，无地区关键词的家宽节点入“其他节点”组；`家宽节点=false` 时不再生成该组，节点仍按地区 / 其他节点归类
 - 自定义节点：未配置时不生成自定义节点组；配置后生成自定义节点组（链式代理启用时名“链式落地”，否则“自建节点”）、重名加“自建-”前缀、与策略组/内置目标同名时抛错、不参与 hosts 改写与 DNS 域名处理、默认代理/GLOBAL/手动选择包含自定义节点
 - 默认全局配置：`allow-lan=false` 关闭局域网共享

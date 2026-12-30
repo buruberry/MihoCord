@@ -15,7 +15,7 @@
 
 ## 与 mihomo 版的区别
 
-`concord` 版不是另写的配置，而是从 mihomo 版裁剪而来：去掉 Concord 不读或会忽略的参数，把不支持的取值改为等效值，规则集与 DNS 方案基本一致；策略组方面移除了所有自动选择（`url-test`）策略组，改由地区手动组内嵌套的 `地区-智能选择`（`smart`）组承担原本的自动选路。
+`concord` 版不是另写的配置，而是从 mihomo 版裁剪而来：去掉 Concord 不读或会忽略的参数，把不支持的取值改为等效值，规则集与 DNS 方案基本一致；策略组方面移除了所有自动选择（`url-test`）策略组，仅在基础策略组保留一个可见的全局 `智能选择`（`smart`）承担智能选路，并与 `手动选择` 相邻显示。
 
 | 被移除 / 改写的参数                                         | 原因                                                                                                                                           |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,23 +26,24 @@
 | `tun.stack`                                                 | Concord 固定使用 sing-box 的 Go 栈（sing-tun），该键被接受但无效果，也不提示（静默忽略）                                                       |
 | `tun.congestion-controller`                                 | mihomo 版用 `bbr3`，Concord 不支持 BBR v3，会回退到 Cubic 并记一条 `info`（`not_applied`）；`concord` 版改用 `bbr`                             |
 
-### 地区智能选择组（`smart`）
+### 全局 `智能选择` 组（`smart`）
 
-`concord` 版已移除所有自动选择（`url-test`）策略组，各节点手动选择组默认选中并嵌套 `地区-智能选择` 组（如 `香港-智能选择`，类型为 `smart`）：
+`concord` 版脚本在基础策略组中提供可见的 `智能选择` 组（`type: smart`，通过 `proxies` 显式包含全部节点；静态配置文件则使用 `include-all: true` 锚点），由 `ruleOptionsEnable.智能选择` 开关控制（默认开启），取代 mihomo 版的 `自动选择` 基础组：
 
-- 脚本：由 `ruleOptionsEnable.生成节点智能选择组` 开关控制（默认开启）；关闭后不生成任何 `-智能选择` 组，地区组直接以节点列表开头。
-- 配置文件：使用 `group_common_smart` 锚点定义，各地区 / 低倍率 / 高倍率 / 家宽 / 其他节点组通过 `proxies` 指向对应的 `-智能选择` 组。
+- 正常模式：与 `手动选择` 相邻生成（紧跟其后），在 FlClash 代理策略组列表中可见，并出现在 `默认代理` 与各分流组的成员列表中。
+- 极简分流模式：生成可见的 `智能选择` 组，嵌套进 `默认代理` 与 `GLOBAL`；关闭开关时不再生成。
+- 静态配置：`concordConfig.yaml` 使用 `group_common_smart` 锚点定义该组，不写 `hidden`，并列入 `proxies_default`、`proxies_direct` 与 `默认代理` 的成员列表；配置只保留这一个 Smart 组。
 - 参数：只写入了 Concord 支持的 `url`、`interval`、`timeout`、`max-failed-times`、`empty-fallback`、`tolerance`、`lazy`、`exclude-type` 等；mihomo 的模型参数（`uselightgbm`、`collectdata`、`sample-rate`、`prefer-asn` 等）Concord 不读取，只会记 `info`，写入没有意义。
 - 行为：结合探测延迟与真实流量的失败情况评分，比 `url-test` 更能避免“测速好但实际超时”；TCP 会为同一站点在一小时内沿用已选成员，失败或连续慢速时才会换节点。
-
-### 全局 `智能选择` 组
-
-`concord` 版脚本在基础策略组中提供隐藏的 `智能选择` 组（`type: smart`，通过 `proxies` 显式包含全部节点；静态配置文件则使用 `include-all: true` 锚点），由 `ruleOptionsEnable.智能选择` 开关控制（默认开启），取代 mihomo 版的 `自动选择` 基础组：
-
-- 正常模式：与 `手动选择` 等基础组一起生成，并出现在 `默认代理` 与各分流组的成员列表中。
-- 极简分流模式：生成隐藏的 `智能选择` 组，嵌套进 `默认代理` 与 `GLOBAL`；关闭开关时不再生成。
-- 静态配置：`concordConfig.yaml` 使用 `group_common_smart` 锚点定义该组，并列入 `proxies_default`、`proxies_direct` 的成员列表。
 - mihomo 版没有这个组。
+
+### 地区/倍率内部 `智能选择` 组（默认关闭）
+
+为避免 FlClash 策略组列表出现“香港-智能选择”“其他节点-智能选择”等冗余项，`concord` 版做了以下限制：
+
+- 脚本：`ruleOptionsEnable.生成节点智能选择组` 默认关闭，不生成任何地区/倍率内部 Smart 组，节点策略组直接以节点列表开头。
+- 手动将开关改为 `true` 后，各地区/倍率手动策略组首位会嵌套对应的内部 Smart 组，但这些内部组固定 `hidden: true`，不进入客户端策略组列表，仅作为对应手动组的可选成员。
+- 静态配置：`concordConfig.yaml` 不再定义地区/倍率内部 Smart 组，只保留全局 `智能选择`；德国等地区策略组直接通过 `include-all` 与节点过滤规则取节点。
 
 另外，只用于定义 YAML 锚点的模板键（自身带 `&anchor`，被 `<<: *anchor` 引用）会被 Concord 与 mihomo 一样静默忽略；但多包一层不带锚点的容器键会各报一条 `unknown_key`（`info`），所以本仓库 `concord` 版去掉了多余的容器层，锚点直接挂在会被读取的键上。
 
