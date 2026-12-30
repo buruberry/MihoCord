@@ -933,16 +933,16 @@ function runIntegrationTests(h, api, fx, loadScript, script) {
       h.assert(!out.rules.some((rule) => /,(Google|AI|Telegram|Steam|AdBlock)$/.test(rule)), '不应生成分流规则');
     }),
   );
-  // Concord 版极简模式额外生成可见的智能选择组，包含全部节点并嵌套进默认代理与 GLOBAL
+  // Concord 版极简模式额外生成隐藏的智能选择组，包含全部节点并嵌套进默认代理与 GLOBAL
   if (script.meta.smart) {
-    h.test('极简国内外分流模式生成可见的智能选择组（含全部节点）', () =>
+    h.test('极简国内外分流模式生成隐藏的智能选择组（含全部节点）', () =>
       withOptions(api, { 极简国内外分流模式: true }, () => {
         const out = api.main(fx.minimalSubscription());
         const groups = out['proxy-groups'];
         const smart = groupByName(groups, '智能选择');
         h.assert(smart, '应生成智能选择组');
         h.assertEqual(smart.type, 'smart', '智能选择组类型应为 smart');
-        h.assert(smart.hidden !== true, '智能选择组不应隐藏（FlClash 列表可见）');
+        h.assertEqual(smart.hidden, true, '智能选择组应隐藏');
         h.assertEqual(smart.url, 'https://captive.apple.com', '智能选择组探测 URL 应与其他组一致');
         h.assertEqual(smart.interval, 600, '智能选择组 interval 应为 600');
         h.assertEqual(smart.timeout, 5000, '智能选择组 timeout 应为 5000');
@@ -1100,7 +1100,7 @@ function runIntegrationTests(h, api, fx, loadScript, script) {
       h.assertEqual(smart.tolerance, 30, 'Smart 组 tolerance 应为 30');
       h.assertEqual(smart.lazy, true, 'Smart 组 lazy 应为 true');
       h.assertEqual(smart['exclude-type'], 'direct', 'Smart 组应排除 direct');
-      h.assert(smart.hidden !== true, 'Smart 组不应随手动组隐藏（FlClash 列表可见）');
+      h.assertEqual(smart.hidden, true, 'Smart 组应隐藏');
       h.assertEqual(
         smart.icon,
         'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Smart.svg',
@@ -1146,14 +1146,11 @@ function runIntegrationTests(h, api, fx, loadScript, script) {
       h.assertEqual(select.proxies[0], '香港-智能选择', 'Smart 组应嵌套在地区组首位');
       h.assert(groupByName(out['proxy-groups'], '香港-智能选择'), 'Smart 组应生成');
     });
-    h.test('隐藏节点手动选择组=true → 仅地区手动组 hidden，嵌套的 Smart 组仍可见', () =>
+    h.test('隐藏节点手动选择组=true → 地区组与嵌套的 Smart 组均为 hidden', () =>
       withOptions(api, { 隐藏节点手动选择组: true }, () => {
         const out = api.main(fx.minimalSubscription());
         h.assertEqual(groupByName(out['proxy-groups'], '香港').hidden, true, '地区手动选择组应隐藏');
-        h.assert(
-          groupByName(out['proxy-groups'], '香港-智能选择').hidden !== true,
-          'Smart 组不应随手动组隐藏（FlClash 列表可见）',
-        );
+        h.assertEqual(groupByName(out['proxy-groups'], '香港-智能选择').hidden, true, 'Smart 组应隐藏');
         h.assert(!groupByName(out['proxy-groups'], '香港-自动选择'), '不应生成自动选择组');
       }),
     );
@@ -1272,8 +1269,7 @@ function runIntegrationTests(h, api, fx, loadScript, script) {
   });
   // 韩国地区组只有全量版定义（精简版无该地区与开关），按脚本声明的地区列表决定是否注册用例
   if (script.meta.regions.includes('韩国')) {
-    h.test('韩国地区组：Concord 全量版默认开启、mihomo 全量版默认关闭，开关均可切换', () => {
-      const defaultEnabled = Boolean(script.meta.smart);
+    h.test('韩国地区组：全量版默认关闭，开启后按节点生成', () => {
       const build = () => {
         const cfg = fx.minimalSubscription();
         cfg.proxies.push({
@@ -1287,32 +1283,106 @@ function runIntegrationTests(h, api, fx, loadScript, script) {
         return api.main(cfg);
       };
       let out = build();
-      if (defaultEnabled) {
-        h.assert(groupByName(out['proxy-groups'], '韩国'), 'Concord 全量版默认应生成韩国组');
+      h.assert(!groupByName(out['proxy-groups'], '韩国'), '默认不应生成韩国组');
+      h.assert(
+        groupByName(out['proxy-groups'], '其他节点').proxies.includes('🇰🇷 韩国 01'),
+        '关闭的韩国节点应归入其他节点',
+      );
+      withOptions(api, { 韩国: true }, () => {
+        out = build();
+        h.assert(groupByName(out['proxy-groups'], '韩国').proxies.includes('🇰🇷 韩国 01'), '开启后应生成韩国组');
+      });
+    });
+  }
+  // 新增地区组与默认关闭分流组仅全量版脚本包含
+  if (script.meta.regions.includes('英国')) {
+    h.test('英国/法国/加拿大/澳大利亚/俄罗斯/印度/马来西亚地区组：默认关闭，开启后按节点生成', () => {
+      const regions = [
+        ['英国', '🇬🇧 英国 01', 'uk.example.com'],
+        ['法国', '🇫🇷 法国 01', 'fr.example.com'],
+        ['加拿大', '🇨🇦 加拿大 01', 'ca.example.com'],
+        ['澳大利亚', '🇦🇺 澳大利亚 01', 'au.example.com'],
+        ['俄罗斯', '🇷🇺 俄罗斯 01', 'ru.example.com'],
+        ['印度', '🇮🇳 印度 01', 'in.example.com'],
+        ['马来西亚', '🇲🇾 马来西亚 01', 'my.example.com'],
+      ];
+      const build = () => {
+        const cfg = fx.minimalSubscription();
+        for (const [, name, server] of regions) {
+          cfg.proxies.push({
+            name,
+            type: 'ss',
+            server,
+            port: 443,
+            cipher: 'aes-256-gcm',
+            password: 'x',
+          });
+        }
+        return api.main(cfg);
+      };
+      let out = build();
+      for (const [groupName, nodeName] of regions) {
+        h.assert(!groupByName(out['proxy-groups'], groupName), `默认不应生成${groupName}组`);
         h.assert(
-          groupByName(out['proxy-groups'], '韩国').proxies.includes('🇰🇷 韩国 01'),
-          '默认开启时韩国节点应归入韩国组',
-        );
-      } else {
-        h.assert(!groupByName(out['proxy-groups'], '韩国'), 'mihomo 全量版默认不应生成韩国组');
-        h.assert(
-          groupByName(out['proxy-groups'], '其他节点').proxies.includes('🇰🇷 韩国 01'),
-          '关闭的韩国节点应归入其他节点',
+          groupByName(out['proxy-groups'], '其他节点').proxies.includes(nodeName),
+          `关闭的${groupName}节点应归入其他节点`,
         );
       }
-      withOptions(api, { 韩国: !defaultEnabled }, () => {
+      withOptions(api, Object.fromEntries(regions.map(([groupName]) => [groupName, true])), () => {
         out = build();
-        if (defaultEnabled) {
-          h.assert(!groupByName(out['proxy-groups'], '韩国'), '关闭后不应生成韩国组');
+        for (const [groupName, nodeName] of regions) {
           h.assert(
-            groupByName(out['proxy-groups'], '其他节点').proxies.includes('🇰🇷 韩国 01'),
-            '关闭后韩国节点应归入其他节点',
+            groupByName(out['proxy-groups'], groupName).proxies.includes(nodeName),
+            `开启后应生成${groupName}组并包含对应节点`,
           );
-        } else {
-          h.assert(groupByName(out['proxy-groups'], '韩国'), '开启后应生成韩国组');
+        }
+      });
+    });
+    h.test('全量版默认关闭分流组：开关与配置块位于默认启用组之后、AdBlock 之前', () => {
+      const disabledGroups = [
+        ['Cloudflare', 'cloudflare', 'Cloudflare'],
+        ['Reddit', 'reddit', 'Reddit'],
+        ['Line', 'line', 'Line'],
+        ['PikPak', 'pikpak', 'PikPak'],
+        ['Crypto', 'cryptocurrency', 'Crypto'],
+        ['PayPal', 'paypal', 'PayPal'],
+        ['EHentai', 'ehentai', 'EHentai'],
+        ['Patreon', 'patreon', 'Patreon'],
+      ];
+      const keys = Object.keys(api.ruleOptionsEnable);
+      const configNames = api.functionalGroupConfigs.map((group) => group.name);
+      for (const [groupName] of disabledGroups) {
+        h.assertEqual(api.ruleOptionsEnable[groupName], false, `${groupName} 应默认关闭`);
+        h.assert(keys.indexOf(groupName) > keys.indexOf('Spotify'), `${groupName} 开关应排在默认启用组之后`);
+        h.assert(keys.indexOf(groupName) < keys.indexOf('AdBlock'), `${groupName} 开关应排在 AdBlock 之前`);
+      }
+      h.assertDeep(
+        configNames.slice(-(disabledGroups.length + 1)),
+        [...disabledGroups.map(([groupName]) => groupName), 'AdBlock'],
+        '默认关闭组的配置块应连续排在默认启用组之后、AdBlock 之前',
+      );
+
+      const out = api.main(fx.minimalSubscription());
+      for (const [groupName, providerName, targetName] of disabledGroups) {
+        h.assert(!groupByName(out['proxy-groups'], groupName), `默认不应生成 ${groupName} 组`);
+        h.assert(!(providerName in out['rule-providers']), `默认不应加载 ${providerName} 规则集`);
+        h.assert(!out.rules.includes(`RULE-SET,${providerName},${targetName}`), `默认不应生成 ${groupName} 规则`);
+        h.assert(!(`rule-set:${providerName}` in out.dns['nameserver-policy']), `默认不应写入 ${groupName} DNS 策略`);
+      }
+      withOptions(api, Object.fromEntries(disabledGroups.map(([groupName]) => [groupName, true])), () => {
+        const enabledOut = api.main(fx.minimalSubscription());
+        for (const [groupName, providerName, targetName] of disabledGroups) {
+          h.assert(groupByName(enabledOut['proxy-groups'], groupName), `开启后应生成 ${groupName} 组`);
+          h.assert(providerName in enabledOut['rule-providers'], `开启后应加载 ${providerName} 规则集`);
           h.assert(
-            groupByName(out['proxy-groups'], '韩国').proxies.includes('🇰🇷 韩国 01'),
-            '开启后韩国节点应归入韩国组',
+            enabledOut.rules.includes(`RULE-SET,${providerName},${targetName}`),
+            `开启后应生成 ${groupName} 规则`,
+          );
+          // PikPak、EHentai 为直连分流组，不写入 nameserver-policy
+          if (groupName === 'PikPak' || groupName === 'EHentai') continue;
+          h.assert(
+            `rule-set:${providerName}` in enabledOut.dns['nameserver-policy'],
+            `开启后应写入 ${groupName} DNS 策略`,
           );
         }
       });
@@ -1339,16 +1409,16 @@ function runIntegrationTests(h, api, fx, loadScript, script) {
       h.assert(!groupByName(out['proxy-groups'], '默认代理').proxies.includes('手动选择'), '默认代理不应含手动选择');
     }),
   );
-  // Concord 版正常模式同样提供可见的智能选择基础组
+  // Concord 版正常模式同样提供隐藏的智能选择基础组
   if (script.meta.smart) {
-    h.test('正常模式生成可见的智能选择基础组（含全部节点）', () => {
+    h.test('正常模式生成隐藏的智能选择基础组（含全部节点）', () => {
       const out = api.main(fx.minimalSubscription());
       const groups = out['proxy-groups'];
       const names = groups.map((g) => g.name);
       const smart = groupByName(groups, '智能选择');
       h.assert(smart, '应生成智能选择组');
       h.assertEqual(smart.type, 'smart', '智能选择组类型应为 smart');
-      h.assert(smart.hidden !== true, '智能选择组不应隐藏（FlClash 列表可见）');
+      h.assertEqual(smart.hidden, true, '智能选择组应隐藏');
       h.assertEqual(smart.url, 'https://captive.apple.com', '智能选择组探测 URL 应与其他组一致');
       h.assertEqual(smart.interval, 600, '智能选择组 interval 应为 600');
       h.assertEqual(smart.tolerance, 30, '智能选择组 tolerance 应为 30');
