@@ -216,21 +216,25 @@ const nodeGroupConfigs = [
     name: '英国',
     type: 'region',
     flag: '🇬🇧',
-    regex: /🇬🇧|英国|伦敦|曼彻斯特|(?<![A-Za-z])(?:UK|GB)(?![A-Za-z])|united\s*kingdom|britain|england|london/i,
+    // 优化：兼容独立 UK/GB/GBR，并避免把“100GB”等流量单位误判为英国节点
+    regex:
+      /🇬🇧|英国|伦敦|曼彻斯特|(?<![A-Za-z])UK(?![A-Za-z])|(?:^|[^\d\s])\s*(?<![A-Za-z])GBR?(?![A-Za-z])|united\s*kingdom|britain|england|london/i,
     icon: `${iconBaseUrl}UnitedKingdom.svg`,
   },
   {
     name: '法国',
     type: 'region',
     flag: '🇫🇷',
-    regex: /🇫🇷|法国|巴黎|马赛|(?<![A-Za-z])FR(?![A-Za-z])|france|paris/i,
+    // 优化：支持独立 FR/FRA 两位或三位国家代码
+    regex: /🇫🇷|法国|巴黎|马赛|(?<![A-Za-z])FRA?(?![A-Za-z])|france|paris/i,
     icon: `${iconBaseUrl}France.svg`,
   },
   {
     name: '加拿大',
     type: 'region',
     flag: '🇨🇦',
-    regex: /🇨🇦|加拿大|多伦多|温哥华|蒙特利尔|(?<![A-Za-z])CA(?![A-Za-z])|canada|toronto|vancouver|montreal/i,
+    // 优化：支持独立 CA/CAN 两位或三位国家代码
+    regex: /🇨🇦|加拿大|多伦多|温哥华|蒙特利尔|(?<![A-Za-z])CAN?(?![A-Za-z])|canada|toronto|vancouver|montreal/i,
     icon: `${iconBaseUrl}Canada.svg`,
   },
   {
@@ -245,29 +249,32 @@ const nodeGroupConfigs = [
     name: '俄罗斯',
     type: 'region',
     flag: '🇷🇺',
-    regex: /🇷🇺|俄罗斯|俄国|莫斯科|圣彼得堡|(?<![A-Za-z])(?:RU|RUS)(?![A-Za-z])|russia|moscow/i,
+    // 优化：支持独立 RU/RUS 两位或三位国家代码
+    regex: /🇷🇺|俄罗斯|俄国|莫斯科|圣彼得堡|(?<![A-Za-z])RUS?(?![A-Za-z])|russia|moscow/i,
     icon: `${iconBaseUrl}Russia.svg`,
   },
   {
     name: '印度',
     type: 'region',
     flag: '🇮🇳',
-    regex: /🇮🇳|印度|孟买|新德里|班加罗尔|(?<![A-Za-z])(?:IN|IND)(?![A-Za-z])|india|mumbai|delhi|bangalore/i,
+    // 优化：支持独立 IN/IND 两位或三位国家代码
+    regex: /🇮🇳|印度|孟买|新德里|班加罗尔|(?<![A-Za-z])IND?(?![A-Za-z])|india|mumbai|delhi|bangalore/i,
     icon: `${iconBaseUrl}India.svg`,
   },
   {
     name: '马来西亚',
     type: 'region',
     flag: '🇲🇾',
-    regex: /🇲🇾|马来西亚|吉隆坡|(?<![A-Za-z])MYS(?![A-Za-z])|malaysia|kuala\s*lumpur/i,
+    // 优化：支持独立 MY/MYS 两位或三位国家代码
+    regex: /🇲🇾|马来西亚|吉隆坡|(?<![A-Za-z])MYS?(?![A-Za-z])|malaysia|kuala\s*lumpur/i,
     icon: `${iconBaseUrl}Malaysia.svg`,
   },
   {
     name: '德国',
     type: 'region',
     flag: '🇩🇪',
-    regex:
-      /🇩🇪|德国|法兰克福|慕尼黑|柏林|汉堡|(?<![A-Za-z])(?:DE|DEU)(?![A-Za-z])|germany|frankfurt|munich|berlin|hamburg/i,
+    // 优化：下游新增地区匹配风格一致，支持独立 DE/DEU 两位或三位国家代码
+    regex: /🇩🇪|德国|法兰克福|慕尼黑|柏林|汉堡|(?<![A-Za-z])DEU?(?![A-Za-z])|germany|frankfurt|munich|berlin|hamburg/i,
     icon: `${iconBaseUrl}Germany.svg`,
   },
 
