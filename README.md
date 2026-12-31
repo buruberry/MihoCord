@@ -12,14 +12,14 @@
 
 ## 维护定位
 
-- **Concord 侧**：由本仓库自行维护，按个人使用习惯调整 `Script/concordScript.js`、`Script/concordScriptLite.js`、`Config/concordConfig.yaml`、`Config/concordConfigLite.yaml`。
-- **mihomo 侧**：定期从上游 [AIsouler/MyClash](https://github.com/AIsouler/MyClash) 同步 `Script/mihomoScript.js`、`Script/mihomoScriptLite.js`、`Config/mihomoConfig.yaml`、`Config/mihomoConfigLite.yaml`，尽量保持兼容。
-- **共同资源**：`Rules/`、`Icons/`、`Docs/` 按需随上游更新。
+- **Concord 侧**：本仓库独立维护，非上游镜像。图标重新筛选焕新，脚本逻辑纠错优化，地区策略组默认项按国内用户习惯和完善网络环境补全常见热门国外节点，整体以观感舒适、逻辑合理、国内可用为先。 `Script/concordScript.js`、`Script/concordScriptLite.js`、`Config/concordConfig.yaml`。
+- **mihomo 侧**：定期从上游 [AIsouler/MyClash](https://github.com/AIsouler/MyClash) 同步中游复刻 `Script/mihomoScript.js`、`Script/mihomoScriptLite.js`、`Config/mihomoConfig.yaml`，尽量保持兼容下游。
+- **独立资源**：`Rules/`、`Icons/`、`Docs/` 由下游维护。
 
 ## 特色功能
 
 - 🧩 **丰富的分流策略组**：内置 AI、YouTube、Google、Telegram、Steam、Netflix、Spotify 等常用分流组，可按需启用。
-- 🎨 **精美图标**：策略组采用精心绘制的 SVG 图标，支持无损缩放与高清渲染，任意尺寸下均保持清晰（*后期会更换新的图标*）。
+- 🎨 **焕新精美图标**：策略组采用精心绘制的 SVG 图标，支持无损缩放与高清渲染，任意尺寸下均保持清晰（*现在享受焕新图标*）。
 - 🌏 **地区节点自动分组**：自动识别香港、日本、美国、新加坡、台湾等地区，并生成对应策略组。
 - 🧹 **节点智能整理**：自动补国旗、优化节点名称、过滤无效节点，并按倍率自动分类。
 - ✨ **精准国内外分流**：区别于常见的 `cn-domain,直连` 分流方案，本仓库采用优化后的 `cn-ip,直连` 作为兜底规则，结合 `cn-domain` 国内 DNS 分流，减少国内流量误走代理、国外流量误判直连的情况，让分流更精准。
@@ -33,7 +33,7 @@
 
 ## 使用方法
 
-提供**全量版**和**精简版**，两者功能基本一致，仅策略组数量不同：
+提供**全量版**和**精简版**，两者功能基本一致，仅策略组数量不同（全量版提供更完整的分流策略组与地区策略组，部分策略组默认关闭，可按需开启）：
 
 - **全量版**：包含完整的分流策略组，适合需要精细分流的用户。
 - **精简版**：仅保留常用分流策略组，配置更加简洁。
@@ -42,7 +42,7 @@
 
 按内核与版本选择复制对应的脚本链接，导入到客户端即可。导入步骤见下方「脚本导入教程」。
 
-#### FlClash（Concord 内核）脚本（优先维护）
+#### FlClash（Concord 内核）脚本（优先维护、“完美”适配）
 
 FlClash 新版已切换为 Concord 内核，与 mihomo 版的差异见 **[FlClash（Concord 内核）兼容性说明](Docs/FlClashConcord.md)**。
 
@@ -59,7 +59,7 @@ https://raw.githubusercontent.com/buruberry/MihoCord/main/Script/concordScriptLi
 ```
 
 > [!TIP]
-> 国内用户如果无法直连 `raw.githubusercontent.com`，推荐使用 **gh-proxy 加速链接**，通过客户端「URL 导入」即可：
+> 国内用户如果无法直连 `raw.githubusercontent.com`，推荐使用 **gh-proxy 加速链接**，通过代理客户端「URL 导入」即可：
 >
 > - **全量版（gh-proxy 加速）**
 >
@@ -135,11 +135,6 @@ FlClash 当前版本暂无图形化配置界面，需在「配置资源」中找
 https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/concordConfig.yaml
 ```
 
-- **精简版**
-
-```text
-https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/concordConfigLite.yaml
-```
 
 #### mihomo / Clash 系客户端配置
 
@@ -149,11 +144,7 @@ https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/concordConfigLi
 https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/mihomoConfig.yaml
 ```
 
-- **精简版**
 
-```text
-https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/mihomoConfigLite.yaml
-```
 
 ---
 
@@ -171,10 +162,11 @@ https://raw.githubusercontent.com/buruberry/MihoCord/main/Config/mihomoConfigLit
 - [YiXuanZX/rules](https://github.com/YiXuanZX/rules)
 - [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)
 - [Koolson/Qure](https://github.com/Koolson/Qure)
+- [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) — Qure 风格 SVG 图标集，本仓库当前图标来源
 
 ## 支持项目
 
-如果这个项目对你有帮助，欢迎点一个 **Star（收藏/点赞）** 支持一下。
+如果这个项目对你有帮助，欢迎点一个 **Star（收藏/点赞）** 感谢支持。
 
 遇到 BUG 或有建议，欢迎提交 **Issue（议题/问题反馈）**：
 
