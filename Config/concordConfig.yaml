@@ -419,65 +419,77 @@ proxy-groups:
 
   - name: 'FCM'
     <<: [*group_common_select, *proxies_direct]
-    default-selected: '直连'
+    default-selected: '直连' # Google FCM 推送优先直连，国内网络延迟低且不依赖代理
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Fcm.svg'
 
   - name: 'YouTube'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '香港' # 面向国内用户，香港节点延迟低且 YouTube 访问稳定
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/YouTube.svg'
 
   - name: 'Google'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '香港' # 国内访问 Google 优先香港，节点延迟低
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Google.svg'
 
   - name: 'AI'
     <<: [*group_common_select, *proxies_default]
-    default-selected: '美国'
+    default-selected: '美国' # AI 服务地区限制严格，优先美国以获得稳定解锁
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/OpenAI.svg'
 
   - name: 'GitHub'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '日本' # GitHub 面向国内用户，日本节点延迟低且访问稳定
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/GitHub.svg'
 
   - name: 'Microsoft'
     <<: [*group_common_select, *proxies_direct]
+    default-selected: '香港' # 国内用户访问微软服务优先低延迟香港，仍可按需切直连
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Microsoft.svg'
 
   - name: 'Apple'
     <<: [*group_common_select, *proxies_direct]
+    default-selected: '香港' # 国内用户访问苹果服务优先低延迟香港，仍可按需切直连
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Apple.svg'
 
   - name: 'Telegram'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '香港' # Telegram 消息服务优先低延迟香港
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Telegram.svg'
 
   - name: 'Steam'
     <<: [*group_common_select, *proxies_direct]
+    default-selected: '香港' # Steam 游戏平台优先香港，兼顾下载与社区访问延迟
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Steam.svg'
 
   - name: 'TikTok'
-    default-selected: '日本'
+    default-selected: '新加坡' # TikTok 地区解锁敏感，新加坡对国内延迟低且解锁稳定
     <<: [*group_common_select, *proxies_default]
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/TikTok.svg'
 
   - name: 'Twitter'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '美国' # 社交平台地区解锁敏感，美国节点访问稳定
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Twitter.svg'
 
   - name: 'Meta'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '美国' # Meta 服务地区解锁敏感，优先美国
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Meta.svg'
 
   - name: 'Netflix'
     <<: [*group_common_select, *proxies_default]
+    default-selected: '美国' # Netflix 解锁敏感且美国区内容稳定，优先美国
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Netflix.svg'
 
   - name: 'Emby'
     <<: [*group_common_select, *proxies_direct]
+    default-selected: '香港' # Emby 私人媒体库直连播放优先低延迟香港
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Emby.svg'
 
   - name: 'Spotify'
     <<: [*group_common_select, *proxies_direct]
+    default-selected: '新加坡' # Spotify 解锁敏感，新加坡对国内延迟低且解锁稳定
     icon: 'https://fastly.jsdelivr.net/gh/buruberry/MihoCord@main/Icons/svg/Spotify.svg'
 
   - name: 'AdBlock'

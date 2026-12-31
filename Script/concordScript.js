@@ -66,7 +66,7 @@ const ruleOptionsEnable = {
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
-  生成节点智能选择组: false, // 是否生成地区/倍率内部“名称-智能选择”组（默认关闭，列表只保留全局“智能选择”；开启后内部组仍隐藏）
+  生成节点智能选择组: true, // 是否生成地区/倍率内部“名称-智能选择”组（默认关闭，列表只保留全局“智能选择”；开启后内部组仍隐藏）
   隐藏节点手动选择组: false, // 是否隐藏各节点策略组的手动选择组及“直连”组
   分流组添加所有节点: false, // 是否为各分流组添加全部节点（拒绝类分流组除外）
   过滤低倍率节点: false, // 是否过滤低倍率节点
@@ -430,7 +430,7 @@ const functionalGroupConfigs = [
     name: 'FCM',
     baseOption: selectBaseOption,
     direct: true,
-    defaultSelected: '直连',
+    defaultSelected: '直连', // Google FCM 推送优先直连，国内网络延迟低且不依赖代理
     providers: {
       googlefcm: {
         ...domainRuleProviderBase,
@@ -444,6 +444,7 @@ const functionalGroupConfigs = [
   {
     name: 'YouTube',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // 面向国内用户，香港节点延迟低且 YouTube 访问稳定
     providers: {
       youtube: {
         ...domainRuleProviderBase,
@@ -457,6 +458,7 @@ const functionalGroupConfigs = [
   {
     name: 'Google',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // 国内访问 Google 优先香港，节点延迟低
     providers: {
       google: {
         ...domainRuleProviderBase,
@@ -476,7 +478,7 @@ const functionalGroupConfigs = [
   {
     name: 'AI',
     baseOption: selectBaseOption,
-    defaultSelected: '美国',
+    defaultSelected: '美国', // AI 服务地区限制严格，优先美国以获得稳定解锁
     providers: {
       ai: {
         ...domainRuleProviderBase,
@@ -495,6 +497,7 @@ const functionalGroupConfigs = [
   {
     name: 'GitHub',
     baseOption: selectBaseOption,
+    defaultSelected: '日本', // GitHub 面向国内用户，日本节点延迟低且访问稳定
     providers: {
       github: {
         ...domainRuleProviderBase,
@@ -508,6 +511,7 @@ const functionalGroupConfigs = [
   {
     name: 'Microsoft',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // 国内用户访问微软服务优先低延迟香港，仍可按需切直连
     direct: true,
     providers: {
       microsoft: {
@@ -528,6 +532,7 @@ const functionalGroupConfigs = [
   {
     name: 'Apple',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // 国内用户访问苹果服务优先低延迟香港，仍可按需切直连
     direct: true,
     providers: {
       apple: {
@@ -548,6 +553,7 @@ const functionalGroupConfigs = [
   {
     name: 'Telegram',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // Telegram 消息服务优先低延迟香港
     providers: {
       telegram: {
         ...domainRuleProviderBase,
@@ -567,6 +573,7 @@ const functionalGroupConfigs = [
   {
     name: 'Steam',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // Steam 游戏平台优先香港，兼顾下载与社区访问延迟
     direct: true,
     providers: {
       steam: {
@@ -587,7 +594,7 @@ const functionalGroupConfigs = [
   {
     name: 'TikTok',
     baseOption: selectBaseOption,
-    defaultSelected: '日本',
+    defaultSelected: '新加坡', // TikTok 地区解锁敏感，新加坡对国内延迟低且解锁稳定
     providers: {
       tiktok: {
         ...domainRuleProviderBase,
@@ -607,6 +614,7 @@ const functionalGroupConfigs = [
   {
     name: 'Twitter',
     baseOption: selectBaseOption,
+    defaultSelected: '美国', // 社交平台地区解锁敏感，美国节点访问稳定
     providers: {
       twitter: {
         ...domainRuleProviderBase,
@@ -626,6 +634,7 @@ const functionalGroupConfigs = [
   {
     name: 'Meta',
     baseOption: selectBaseOption,
+    defaultSelected: '美国', // Meta 服务地区解锁敏感，优先美国
     providers: {
       meta: {
         ...domainRuleProviderBase,
@@ -645,6 +654,7 @@ const functionalGroupConfigs = [
   {
     name: 'Netflix',
     baseOption: selectBaseOption,
+    defaultSelected: '美国', // Netflix 解锁敏感且美国区内容稳定，优先美国
     providers: {
       netflix: {
         ...domainRuleProviderBase,
@@ -664,6 +674,7 @@ const functionalGroupConfigs = [
   {
     name: 'Emby',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // Emby 私人媒体库直连播放优先低延迟香港
     direct: true,
     providers: {
       emby: {
@@ -690,6 +701,7 @@ const functionalGroupConfigs = [
   {
     name: 'Spotify',
     baseOption: selectBaseOption,
+    defaultSelected: '新加坡', // Spotify 解锁敏感，新加坡对国内延迟低且解锁稳定
     direct: true,
     providers: {
       spotify: {
@@ -710,6 +722,7 @@ const functionalGroupConfigs = [
   {
     name: 'Cloudflare',
     baseOption: selectBaseOption,
+    defaultSelected: '香港', // Cloudflare 面向国内用户优先香港低延迟
     providers: {
       cloudflare: {
         ...domainRuleProviderBase,
@@ -723,6 +736,7 @@ const functionalGroupConfigs = [
   {
     name: 'Reddit',
     baseOption: selectBaseOption,
+    defaultSelected: '美国', // Reddit 地区解锁敏感，优先美国
     providers: {
       reddit: {
         ...domainRuleProviderBase,
@@ -736,6 +750,7 @@ const functionalGroupConfigs = [
   {
     name: 'Line',
     baseOption: selectBaseOption,
+    defaultSelected: '日本', // Line 主要服务日本/台湾，日本节点延迟较低且适配其服务区域
     providers: {
       line: {
         ...domainRuleProviderBase,
@@ -749,6 +764,7 @@ const functionalGroupConfigs = [
   {
     name: 'PikPak',
     baseOption: selectBaseOption,
+    defaultSelected: '新加坡', // PikPak 网盘下载优先新加坡，延迟低且连接稳定
     direct: true,
     providers: {
       pikpak: {
@@ -763,7 +779,7 @@ const functionalGroupConfigs = [
   {
     name: 'Crypto',
     baseOption: selectBaseOption,
-    defaultSelected: '日本',
+    defaultSelected: '日本', // 加密货币服务地区敏感，日本节点延迟低且可用性较好
     providers: {
       cryptocurrency: {
         ...domainRuleProviderBase,
@@ -777,7 +793,7 @@ const functionalGroupConfigs = [
   {
     name: 'PayPal',
     baseOption: selectBaseOption,
-    defaultSelected: '美国',
+    defaultSelected: '美国', // PayPal 支付地区限制严格，优先美国
     providers: {
       paypal: {
         ...domainRuleProviderBase,
@@ -792,7 +808,7 @@ const functionalGroupConfigs = [
     name: 'EHentai',
     baseOption: selectBaseOption,
     direct: true,
-    defaultSelected: '美国',
+    defaultSelected: '美国', // E-Hentai 地区解锁敏感，优先美国
     providers: {
       ehentai: {
         ...domainRuleProviderBase,
@@ -806,7 +822,7 @@ const functionalGroupConfigs = [
   {
     name: 'Patreon',
     baseOption: selectBaseOption,
-    defaultSelected: '香港',
+    defaultSelected: '香港', // Patreon 创作者服务优先香港低延迟
     providers: {
       patreon: {
         ...domainRuleProviderBase,
@@ -988,8 +1004,12 @@ function filterAndNormalizeProxies(config) {
 
     if (!filterNonRegionProxiesEnabled) return true;
 
+    // 信息节点排除优先：即使名称含地区词（如“香港 剩余流量”）也先剔除，避免漏进手动/智能/其他节点组
+    if (excludeRegex.test(proxy.name)) return false;
+
     const isRegionProxy = matchedNodeGroups.some((group) => group.type === 'region');
 
+    // 未命中排除词时沿用原逻辑：地区节点及非地区可用节点（家宽/倍率等）均保留
     return isRegionProxy || !excludeRegex.test(proxy.name);
   });
 
